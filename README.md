@@ -30,6 +30,8 @@ Compatible expansions:
 
 ### From local build (ADB)
 
+The debug build has its own application ID (`org.anne.zombideck.debug`), so it installs next to the release app, as "ZombiDeck debug".
+
 ```bash
 ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
