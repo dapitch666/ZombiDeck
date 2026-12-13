@@ -1,121 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    ":dependencyDashboard",
-    ":maintainLockFilesWeekly",
-    ":label(dependencies)",
-    ":semanticCommitsDisabled"
-  ],
+  "extends": ["config:recommended", ":label(dependencies)", ":semanticCommitsDisabled"],
   "timezone": "Europe/Paris",
-  "schedule": [
-    "before 6am on monday"
-  ],
-  "prHourlyLimit": 2,
-  "prConcurrentLimit": 5,
-  "rebaseWhen": "conflicted",
+  "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "3 days",
-  "enabledManagers": [
-    "gradle",
-    "gradle-wrapper",
-    "github-actions"
-  ],
-  "major": {
-    "dependencyDashboardApproval": true
-  },
+  "major": { "dependencyDashboardApproval": true },
   "packageRules": [
     {
-      "description": "Group Android toolchain plugin updates for manual review.",
-      "matchManagers": [
-        "gradle"
-      ],
-      "matchPackageNames": [
+      "description": "Automerge minor and patch updates once CI passes",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Build plugins: one PR, manual review",
+      "matchDepNames": [
         "com.android.application",
         "com.google.dagger.hilt.android",
-        "org.jetbrains.kotlin.plugin.compose",
-        "org.jetbrains.kotlin.plugin.serialization",
         "com.google.devtools.ksp",
-        "org.gradle.toolchains.foojay-resolver-convention"
+        "org.jetbrains.kotlin.plugin.compose",
+        "org.jetbrains.kotlin.plugin.serialization"
       ],
-      "groupName": "android-toolchain-plugins",
+      "groupName": "build-toolchain",
       "automerge": false
     },
     {
-      "description": "Group Compose dependencies and allow safe automerge.",
-      "matchManagers": [
-        "gradle"
-      ],
-      "groupName": "compose",
-      "matchUpdateTypes": [
-        "patch",
-        "minor"
-      ],
-      "automerge": true,
-      "matchPackageNames": [
-        "androidx.compose:{/,}**"
-      ]
-    },
-    {
-      "description": "Group AndroidX (non-Compose) and automerge patch updates only.",
-      "matchManagers": [
-        "gradle"
-      ],
-      "groupName": "androidx",
-      "matchUpdateTypes": [
-        "patch"
-      ],
-      "automerge": true,
-      "matchPackageNames": [
-        "androidx.{/,}**",
-        "!androidx.compose:{/,}**"
-      ]
-    },
-    {
-      "description": "Group Dagger/Hilt runtime + compiler updates for manual review.",
-      "matchManagers": [
-        "gradle"
-      ],
-      "groupName": "hilt-dagger",
-      "automerge": false,
-      "matchPackageNames": [
-        "com.google.dagger:{/,}**"
-      ]
-    },
-    {
-      "description": "Group test and debug dependencies and allow safe automerge.",
-      "matchManagers": [
-        "gradle"
-      ],
-      "matchDepTypes": [
-        "testImplementation",
-        "androidTestImplementation",
-        "debugImplementation",
-        "kspTest",
-        "kspAndroidTest"
-      ],
-      "groupName": "test-dependencies",
-      "matchUpdateTypes": [
-        "patch",
-        "minor"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Automerge Gradle wrapper patch/minor updates.",
-      "matchManagers": [
-        "gradle-wrapper"
-      ],
-      "matchUpdateTypes": [
-        "patch",
-        "minor"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Never automerge major updates.",
-      "matchUpdateTypes": [
-        "major"
-      ],
+      "description": "Dagger/Hilt and Kotlin artifacts: same PR as the plugins",
+      "matchPackageNames": ["com.google.dagger:{/,}**", "org.jetbrains.kotlin:{/,}**"],
+      "groupName": "build-toolchain",
       "automerge": false
     }
   ]
