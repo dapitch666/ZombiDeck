@@ -1,5 +1,6 @@
 package org.anne.zombideck.viewmodels
 
+import androidx.lifecycle.SavedStateHandle
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertNotNull
@@ -17,7 +18,7 @@ class GameViewModelTest {
 
     @Before
     fun setUp() {
-        viewModel = GameViewModel(null)
+        viewModel = GameViewModel(null, SavedStateHandle())
     }
 
     @Test
@@ -25,7 +26,7 @@ class GameViewModelTest {
         val currentGameUiState = viewModel.uiState.value
         assertEquals(-1, currentGameUiState.currentCardIndex)
         assertNull(currentGameUiState.currentCard)
-        assertFalse(currentGameUiState.abominationJustDrawn)
+        assertFalse(currentGameUiState.abominationDrawn)
         assertNull(currentGameUiState.currentAbomination)
         assertEquals(Danger.BLUE, currentGameUiState.currentDanger)
         assertTrue(viewModel.isFirstCard())
@@ -37,7 +38,7 @@ class GameViewModelTest {
         viewModel.nextCard()
         val currentGameUiState = viewModel.uiState.value
         assertEquals(0, currentGameUiState.currentCardIndex)
-        assertFalse(currentGameUiState.abominationJustDrawn)
+        assertFalse(currentGameUiState.abominationDrawn)
         assertNotNull(currentGameUiState.currentCard)
         assertTrue(viewModel.isFirstCard())
     }
@@ -47,7 +48,7 @@ class GameViewModelTest {
         viewModel.drawNewAbomination()
         val currentGameUiState = viewModel.uiState.value
         assertNotNull(currentGameUiState.currentAbomination)
-        assertTrue(currentGameUiState.abominationJustDrawn)
+        assertTrue(currentGameUiState.abominationDrawn)
     }
 
     @Test
@@ -62,7 +63,7 @@ class GameViewModelTest {
         currentGameUiState = viewModel.uiState.value
         assertEquals(0, currentGameUiState.currentCardIndex)
         assertEquals(firstCard, currentGameUiState.currentCard)
-        assertFalse(currentGameUiState.abominationJustDrawn)
+        assertFalse(currentGameUiState.abominationDrawn)
         assertNotNull(currentGameUiState.currentCard)
         assertTrue(viewModel.isFirstCard())
     }
@@ -138,7 +139,7 @@ class GameViewModelTest {
                 setOf(Expansion.BASE.easyRange!!)
         }
 
-        val filteredViewModel = GameViewModel(fakePrefs)
+        val filteredViewModel = GameViewModel(fakePrefs, SavedStateHandle())
         repeat(18) { filteredViewModel.nextCard() }
         assertTrue(filteredViewModel.isLastCard())
         assertEquals(1f, filteredViewModel.getProgress())
@@ -155,9 +156,40 @@ class GameViewModelTest {
             }
         }
 
-        val trejoViewModel = GameViewModel(fakePrefs)
+        val trejoViewModel = GameViewModel(fakePrefs, SavedStateHandle())
         repeat(46) { trejoViewModel.nextCard() }
         assertTrue(trejoViewModel.isLastCard())
         assertEquals(1f, trejoViewModel.getProgress())
+    }
+
+    @Test
+    fun gameViewModel_backAndForth_AbominationStaysDrawn() {
+        viewModel.nextCard()
+        viewModel.drawNewAbomination()
+        val abomination = viewModel.uiState.value.currentAbomination
+
+        viewModel.nextCard()
+        assertFalse(viewModel.uiState.value.abominationDrawn)
+
+        viewModel.previousCard()
+        assertTrue(viewModel.uiState.value.abominationDrawn)
+        assertEquals(abomination, viewModel.uiState.value.currentAbomination)
+    }
+
+    @Test
+    fun gameViewModel_recreatedFromSavedState_GameRestored() {
+        val savedState = SavedStateHandle()
+        val original = GameViewModel(null, savedState)
+        original.nextCard()
+        original.nextCard()
+        original.increaseDangerLevel()
+        original.drawNewAbomination()
+
+        val restored = GameViewModel(null, savedState)
+        assertEquals(original.uiState.value, restored.uiState.value)
+
+        original.nextCard()
+        restored.nextCard()
+        assertEquals(original.uiState.value.currentCard, restored.uiState.value.currentCard)
     }
 }

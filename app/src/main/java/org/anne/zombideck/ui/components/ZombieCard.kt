@@ -156,7 +156,7 @@ private fun BoxScope.ZombieCardBack() {
     // Back face shown when no card content is available.
     Image(
         painter = painterResource(R.drawable.card_back),
-        contentDescription = "Card back",
+        contentDescription = stringResource(R.string.card_back),
         contentScale = ContentScale.Crop,
         modifier = Modifier.matchParentSize()
     )
@@ -167,7 +167,7 @@ private fun BoxScope.ZombieCardFrontBackground() {
     // Shared textured front background for all revealed cards.
     Image(
         painter = painterResource(R.drawable.bg_card),
-        contentDescription = "Card background",
+        contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier.matchParentSize()
     )
@@ -331,7 +331,7 @@ private fun BoxScope.ShooterBadge() {
     // Small marker used by special shooter cards.
     Image(
         painter = painterResource(R.drawable.shooter_badge),
-        contentDescription = stringResource(id = R.string.not_important),
+        contentDescription = stringResource(id = R.string.shooter),
         modifier = Modifier
             .align(Alignment.CenterEnd)
             .offset(x = (-10).dp, y = (-45).dp)

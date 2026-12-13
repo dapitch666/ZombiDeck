@@ -4,7 +4,6 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToLog
@@ -44,7 +43,7 @@ class DrawScreenTest {
             .assertIsNotEnabled()
 
         // No card was drawn yet, so the card back should be visible
-        composeTestRule.onNodeWithContentDescription("Card back")
+        composeTestRule.onNodeWithDescriptionStringId(R.string.card_back)
             .assertExists()
 
         // Draw first card
@@ -54,7 +53,7 @@ class DrawScreenTest {
             .performClick()
 
         // Card back should be replaced by the card front
-        composeTestRule.onNodeWithContentDescription("Card back")
+        composeTestRule.onNodeWithDescriptionStringId(R.string.card_back)
             .assertDoesNotExist()
             
         val walker = composeTestRule.activity.getString(R.string.walker).uppercase()
@@ -151,6 +150,25 @@ class DrawScreenTest {
             .performClick()
 
         composeTestRule.onNodeWithStringId(R.string.danger_level, orange)
+            .assertExists()
+    }
+
+    @Test
+    fun testBackAsksForConfirmationOnceGameStarted() {
+        composeTestRule.onNodeWithStringId(R.string.draw_a_card)
+            .performClick()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.activityRule.scenario.onActivity {
+            it.onBackPressedDispatcher.onBackPressed()
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithStringId(R.string.quit_game_title)
+            .assertExists()
+
+        composeTestRule.onNodeWithStringId(R.string.quit)
+            .performClick()
+        composeTestRule.onNodeWithStringId(R.string.shuffle_and_start)
             .assertExists()
     }
 }
