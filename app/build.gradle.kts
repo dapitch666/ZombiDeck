@@ -60,6 +60,10 @@ configure<ApplicationExtension> {
     }
 
     buildTypes {
+        debug {
+            // Lets the debug and release apps be installed side by side.
+            applicationIdSuffix = ".debug"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
