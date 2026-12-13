@@ -33,7 +33,7 @@ fun WelcomeScreen(
         // Full-bleed poster establishes the app atmosphere on first launch.
         Image(
             painter = painterResource(id = R.drawable.poster),
-            contentDescription = stringResource(id = R.string.not_important),
+            contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.matchParentSize()
         )
@@ -45,7 +45,7 @@ fun WelcomeScreen(
             // Top logo keeps branding visible regardless of screen ratio.
             Image(
                 painter = painterResource(id = R.drawable.logo),
-                contentDescription = stringResource(id = R.string.not_important),
+                contentDescription = null,
                 contentScale = ContentScale.FillWidth,
                 modifier = Modifier
                     .padding(16.dp)

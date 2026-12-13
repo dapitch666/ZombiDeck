@@ -1,5 +1,6 @@
 package org.anne.zombideck.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -18,12 +19,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,10 +70,17 @@ fun DrawScreen(
     modifier: Modifier = Modifier,
     playAbominationSound: () -> Unit = {},
     playShooterSound: () -> Unit = {},
+    navigateUp: () -> Unit = {},
 ) {
     val gameViewModel: GameViewModel = hiltViewModel()
     val gameUiState by gameViewModel.uiState.collectAsState()
     val isMuted by gameViewModel.isMuted.collectAsState()
+
+    // Leaving the screen discards the game, so ask first once it has started.
+    // Declared before DrawUIScreen so that closing the abomination dialog takes priority.
+    var showQuitDialog by rememberSaveable { mutableStateOf(false) }
+    val isGameStarted = gameUiState.currentCard != null || gameUiState.currentDanger != Danger.BLUE
+    BackHandler(enabled = isGameStarted) { showQuitDialog = true }
 
     DrawUIScreen(
         modifier = modifier,
@@ -79,7 +91,7 @@ fun DrawScreen(
         decreaseDangerLevel = { gameViewModel.decreaseDangerLevel() },
         increaseDangerLevel = { gameViewModel.increaseDangerLevel() },
         progress = gameViewModel.getProgress(),
-        abominationJustDrawn = gameUiState.abominationJustDrawn,
+        abominationDrawn = gameUiState.abominationDrawn,
         drawAbomination = gameViewModel::drawNewAbomination,
         isFirstCard = gameViewModel.isFirstCard(),
         isLastCard = gameViewModel.isLastCard(),
@@ -90,6 +102,27 @@ fun DrawScreen(
         isMuted = isMuted,
         toggleMute = gameViewModel::toggleMute,
     )
+
+    if (showQuitDialog) {
+        AlertDialog(
+            onDismissRequest = { showQuitDialog = false },
+            title = { Text(stringResource(R.string.quit_game_title)) },
+            text = { Text(stringResource(R.string.quit_game_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showQuitDialog = false
+                        navigateUp()
+                    }
+                ) { Text(stringResource(R.string.quit)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showQuitDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
 }
 
 @Composable
@@ -102,7 +135,7 @@ fun DrawUIScreen(
     decreaseDangerLevel: () -> Unit = {},
     increaseDangerLevel: () -> Unit = {},
     progress: Float = 0f,
-    abominationJustDrawn: Boolean = false,
+    abominationDrawn: Boolean = false,
     drawAbomination: () -> Unit = {},
     isFirstCard: Boolean = false,
     isLastCard: Boolean = false,
@@ -210,8 +243,8 @@ fun DrawUIScreen(
             Pair(0.50f..0.90f, 0.50f..0.90f), // bas-droite
         )
 
-        chosen.zip(quadrants).map { (resId, quadrant) ->
-            val (xRange, yRange) = quadrant
+        chosen.zip(quadrants).map { [resId, quadrant] ->
+            val [xRange, yRange] = quadrant
             Triple(
                 resId,
                 rng.nextFloat() * (xRange.endInclusive - xRange.start) + xRange.start,
@@ -221,7 +254,7 @@ fun DrawUIScreen(
     }
 
     // Chargement des bitmaps des taches sélectionnées
-    val bloodBitmaps = bloodConfig.map { (resId, _, _) ->
+    val bloodBitmaps = bloodConfig.map { [resId, _, _] ->
         ImageBitmap.imageResource(id = resId)
     }
     val bloodStains = bloodConfig.zip(bloodBitmaps)
@@ -234,8 +267,8 @@ fun DrawUIScreen(
                 drawRect(brush = bgBrush)
 
                 // Taches de sang
-                bloodStains.forEach { (config, bitmap) ->
-                    val (_, xPercent, yPercent) = config
+                bloodStains.forEach { [config, bitmap] ->
+                    val [_, xPercent, yPercent] = config
                     drawImage(
                         image = bitmap,
                         topLeft = Offset(
@@ -248,14 +281,18 @@ fun DrawUIScreen(
 
     ) {
         // Create references for the composables
-        val (
+        val [
             soundButton, dangerRow, cardContent,
             abominationButton, previousButton, nextButton, abominationDialog
-        ) = createRefs()
+        ] = createRefs()
         // Local state is used in runtime; previews can force visibility via parameter.
         var internalShowAbominationDialog by remember { mutableStateOf(false) }
         val isAbominationDialogVisible = showAbominationDialog ?: internalShowAbominationDialog
         val interactionSource = remember { MutableInteractionSource() }
+
+        BackHandler(enabled = showAbominationDialog == null && internalShowAbominationDialog) {
+            internalShowAbominationDialog = false
+        }
 
         // Sound button
         SoundButton(
@@ -344,20 +381,22 @@ fun DrawUIScreen(
         val isAbominationCard = card?.isAbomination() == true && amount > 0
         val isShooterCard = card?.isShooter() == true
 
-        LaunchedEffect(
-            card,
-            isAbominationCard,
-            isShooterCard,
-            isForward,
-            abominationJustDrawn,
-            isMuted
-        ) {
+        // Remembers the last cue so that unmuting or recreating the screen does not replay it.
+        var lastSoundCue by rememberSaveable { mutableStateOf<String?>(null) }
+
+        LaunchedEffect(card, isAbominationCard) {
+            if (card == null) return@LaunchedEffect
+            val soundCue = "${card.id}:$isAbominationCard"
+            if (soundCue == lastSoundCue) return@LaunchedEffect
+            lastSoundCue = soundCue
+            if (isMuted) return@LaunchedEffect
+
             // Abomination sound plays once when a drawable abomination card appears.
-            if (!isMuted && isAbominationCard && !abominationJustDrawn) {
+            if (isAbominationCard && !abominationDrawn) {
                 playAbominationSound()
             }
             // Shooter cue is tied to forward draws, not backward navigation.
-            if (!isMuted && isShooterCard && isForward) {
+            if (isShooterCard && isForward) {
                 playShooterSound()
             }
         }
@@ -366,13 +405,13 @@ fun DrawUIScreen(
         val enable = isAbominationCard || abomination != null
 
         ZombieButton(
-            buttonText = if (isAbominationCard && !abominationJustDrawn) {
+            buttonText = if (isAbominationCard && !abominationDrawn) {
                 stringResource(id = R.string.draw_an_abomination)
             } else {
                 stringResource(id = R.string.see_abomination)
             },
             onClick = {
-                if (isAbominationCard && !abominationJustDrawn) {
+                if (isAbominationCard && !abominationDrawn) {
                     drawAbomination()
                 }
                 // In previews/tests, an explicit param can fully control dialog visibility.
@@ -508,7 +547,7 @@ fun DrawScreenPreview() {
             decreaseDangerLevel = {},
             increaseDangerLevel = {},
             progress = 0.5f,
-            abominationJustDrawn = false,
+            abominationDrawn = false,
             drawAbomination = {},
             isFirstCard = true,
             isLastCard = false,
@@ -535,7 +574,7 @@ fun DrawScreenPreviewFrench() {
             decreaseDangerLevel = {},
             increaseDangerLevel = {},
             progress = 0.5f,
-            abominationJustDrawn = true,
+            abominationDrawn = true,
             drawAbomination = {},
             isFirstCard = false,
             isLastCard = true,
@@ -562,7 +601,7 @@ fun DrawScreenPreviewAbominationDialogOpen() {
             decreaseDangerLevel = {},
             increaseDangerLevel = {},
             progress = 0.7f,
-            abominationJustDrawn = true,
+            abominationDrawn = true,
             drawAbomination = {},
             isFirstCard = false,
             isLastCard = false,

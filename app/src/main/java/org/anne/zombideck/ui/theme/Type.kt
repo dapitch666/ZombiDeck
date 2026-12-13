@@ -1,7 +1,6 @@
 package org.anne.zombideck.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
@@ -9,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import org.anne.zombideck.R
 
 // Using FontVariation.Settings to properly handle the variable font weight axis
-@OptIn(ExperimentalTextApi::class)
 val oswaldFamily = FontFamily(
     Font(
         R.font.oswald_wght,
@@ -48,7 +46,6 @@ val oswaldFamily = FontFamily(
     )
 )
 
-@OptIn(ExperimentalTextApi::class)
 val sonoMonoFont = FontFamily(
     Font(
         R.font.sono_mono_wght,
