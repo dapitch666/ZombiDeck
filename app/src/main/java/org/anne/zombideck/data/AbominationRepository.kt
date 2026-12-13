@@ -23,8 +23,7 @@ class AbominationRepository @Inject constructor(
     }
 
     private fun isExpansionEnabled(expansion: Expansion): Boolean {
-        if (expansion == Expansion.BASE) return true
-        return myPreference?.getBoolean(expansion.prefKey, defValue = false) ?: false
+        return expansion == Expansion.BASE || myPreference?.getBoolean(expansion.prefKey, defValue = false) ?: false
     }
 }
 

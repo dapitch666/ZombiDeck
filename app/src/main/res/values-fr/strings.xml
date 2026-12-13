@@ -2,7 +2,7 @@
 <resources>
     <string name="shuffle_and_start">Battre les cartes et démarrer</string>
     <string name="draw_a_card">Piocher une carte</string>
-    <string name="danger_level">Niveau de danger %1s</string>
+    <string name="danger_level">Niveau de danger %1$s</string>
     <string name="spawn_then_activate">Générez, puis activez.</string>
     <string name="one_extra_activation">Une activation supplémentaire.</string>
     <string name="abomination">Abomination</string>
@@ -34,7 +34,6 @@
     <string name="orange">orange</string>
     <string name="red">rouge</string>
     <string name="no_extra_activation">PAS d\'activation supplémentaire</string>
-    <string name="not_important">Not important for accessibility</string>
     <string name="settings">Préférences</string>
     <string name="back">Retour</string>
     <string name="toggle_sound_on_off">Activer / désactiver le son</string>
@@ -50,9 +49,14 @@
     <string name="abductor">Abductor</string>
     <string name="abductor_rule">- Ignore les règles de Zone d\'Ombre et de Nuit pour la Ligne de Vue.&lt;br/>- Après chaque activation, il fait disparaître un Survivant qu\'il a en Ligne de Vue (au choix des joueurs).&lt;br/>Après l\'activation suivante, le Survivant revient dans la même Zone. Un autre Survivant est alors enlevé (ça peut être le même Survivant).</string>
     <string name="chupacabra">Chupacabra</string>
-    <string name="chupacabra_rule">Le Chupacabra ne peut pas être éliminé tant qu\'il se trouve dans une Zone d\'Ombre</string>
+    <string name="chupacabra_rule">Le Chupacabra ne peut pas être éliminé tant qu\'il se trouve dans une Zone d\'Ombre.</string>
     <string name="killer_clown">Killer Clown</string>
-    <string name="killer_clown_rule">Les Survivants ne peuvent pas utiliser leur dernière compétence aquise par l\'adrénaline (sauf celle du niveau bleu) lorsqu\'il est sur le plateau.</string>
+    <string name="killer_clown_rule">Les Survivants ne peuvent pas utiliser leur dernière compétence acquise par l\'adrénaline (sauf celle du niveau bleu) lorsqu\'il est sur le plateau.</string>
     <string name="sewer_crocodile">Sewer Crocodile</string>
     <string name="sewer_crocodile_rule">- Donnez cette carte à un Survivant au hasard.&lt;br/>- La Zone de ce Survivant devient sa cible exclusive.&lt;br/>- Le Sewer Crocodile a 2 actions.</string>
+    <string name="card_back">Dos de carte</string>
+    <string name="shooter">Tireur</string>
+    <string name="quit_game_title">Quitter la partie ?</string>
+    <string name="quit_game_message">La pioche en cours et le niveau de danger seront perdus.</string>
+    <string name="quit">Quitter</string>
 </resources>

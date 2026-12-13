@@ -28,7 +28,7 @@ fun DangerLevelIconButton(
     icon: ImageVector,
     @ColorRes color: Int,
     modifier: Modifier = Modifier,
-    @StringRes description: Int = R.string.not_important,
+    @StringRes description: Int,
     onClick: (isEnabled: Boolean) -> Unit = {},
     enabled: Boolean = true,
 ) {
@@ -67,6 +67,7 @@ fun DangerLevelIconButtonPreview() {
     DangerLevelIconButton(
         icon = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
         color = R.color.danger_blue,
+        description = R.string.decrease_danger_level,
         enabled = true
     )
 }
@@ -77,6 +78,7 @@ fun DangerLevelIconButtonDisabledPreview() {
     DangerLevelIconButton(
         icon = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
         color = R.color.danger_blue,
+        description = R.string.increase_danger_level,
         enabled = false
     )
 }

@@ -2,7 +2,7 @@
     <string name="app_name" translatable="false">ZombiDeck</string>
     <string name="shuffle_and_start">Shuffle and start</string>
     <string name="draw_a_card">Draw a card</string>
-    <string name="danger_level">%1s danger level</string>
+    <string name="danger_level">%1$s danger level</string>
     <string name="card_number" translatable="false">#%1$s</string>
     <string name="amount" translatable="false">x%1$d</string>
     <string name="spawn_then_activate">Spawn, then activate</string>
@@ -17,9 +17,9 @@
     <string name="configure_the_deck">Configure the deck</string>
     <string name="tuning_the_difficulty">Tuning the difficulty</string>
     <string name="cards_range">Include cards %1$d to %2$d</string>
-    <string name="easy_cards_summary">The easier part of a Zombie invasion. Zombies appear in lower amount, but still benefit from Rush rules. There is no Abomination at Blue Danger Level.</string>
+    <string name="easy_cards_summary">The easier part of a Zombie invasion. Zombies appear in lower numbers, but still benefit from Rush rules. There is no Abomination at Blue Danger Level.</string>
     <string name="hard_cards_summary">The harder part. Zombies come in greater numbers, especially at low Danger Levels. Abominations appear at Blue Danger Level.</string>
-    <string name="extra_cards_summary">These are Extra Activations cards. They make the Zombies less predictable and put more pressure on the Survivors.</string>
+    <string name="extra_cards_summary">These are Extra Activation cards. They make the Zombies less predictable and put more pressure on the Survivors.</string>
     <string name="preferences_alert">You must select at least one deck of cards.</string>
     <string name="hobomination">Hobomination</string>
     <string name="abominacop">Abominacop</string>
@@ -36,7 +36,6 @@
     <string name="orange" tools:ignore="MissingTranslation">orange</string>
     <string name="red">red</string>
     <string name="no_extra_activation">NO extra activation</string>
-    <string name="not_important">Not important for accessibility</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
     <string name="toggle_sound_on_off">Toggle sound on/off</string>
@@ -47,15 +46,20 @@
     <string name="urban_legends">Urban Legends</string>
     <string name="app_version_label" translatable="false">v%1$s</string>
     <string name="trejo">TREJO</string>
-    <string name="trejo_rule">&lt;b>DO ONE OF THE FOLLOWING:&lt;/b>&lt;br/>&lt;b>1 - Trejobomination is on the board:&lt;/b> 1 extra Activation.&lt;br/>&lt;b>2 - Trejo Walker is on the board:&lt;/b> Turns into a Trejobomination.&lt;br/>&lt;b>3 - No Trejobomination or Trejo Walker is on the board:&lt;/b> Spawn a Trejo Walker.></string>
+    <string name="trejo_rule">&lt;b>DO ONE OF THE FOLLOWING:&lt;/b>&lt;br/>&lt;b>1 - Trejobomination is on the board:&lt;/b> 1 extra Activation.&lt;br/>&lt;b>2 - Trejo Walker is on the board:&lt;/b> Turns into a Trejobomination.&lt;br/>&lt;b>3 - No Trejobomination or Trejo Walker is on the board:&lt;/b> Spawn a Trejo Walker.</string>
     <string name="trejo_rush_rule">&lt;b>DO ONE OF THE FOLLOWING:&lt;/b>&lt;br/>&lt;b>1 - Trejobomination is on the board:&lt;/b> 1 extra Activation.&lt;br/>&lt;b>2 - Trejo Walker is on the board:&lt;/b> Turns into a Trejobomination.&lt;br/>&lt;b>3 - No Trejobomination or Trejo Walker is on the board:&lt;/b> Spawn a Trejo Walker, &lt;b>then activate it&lt;/b>.</string>
     <string name="danny_trejo">Danny Trejo</string>
     <string name="abductor">Abductor</string>
-    <string name="abductor_rule">- Ignores Dark Zone and Night rules for Line of Sight.\n- At the end of its Activation, remove from the board 1 Survivor it has LoS to (players choose). At the end of its next Activation, return the Survivor to the same Zone. Another Survivor is then abducted (it can be the same one).</string>
+    <string name="abductor_rule">- Ignores Dark Zone and Night rules for Line of Sight.&lt;br/>- At the end of its Activation, remove from the board 1 Survivor it has LoS to (players choose). At the end of its next Activation, return the Survivor to the same Zone. Another Survivor is then abducted (it can be the same one).</string>
     <string name="chupacabra">Chupacabra</string>
     <string name="chupacabra_rule">The Chupacabra cannot be eliminated as long as it is in a Dark Zone.</string>
     <string name="killer_clown">Killer Clown</string>
     <string name="killer_clown_rule">Survivors cannot use the last Skill they earned through Adrenaline (does not apply to Blue Level Skills).</string>
     <string name="sewer_crocodile">Sewer Crocodile</string>
     <string name="sewer_crocodile_rule">- Give this card to a Survivor at random.&lt;br/>- The Sewer Crocodile considers the designated Survivor\'s Zone as its target Zone, ignoring other Survivors.&lt;br/>- The Sewer Crocodile has 2 Actions.</string>
+    <string name="card_back">Card back</string>
+    <string name="shooter">Shooter</string>
+    <string name="quit_game_title">Quit the game?</string>
+    <string name="quit_game_message">The current deck and danger level will be lost.</string>
+    <string name="quit">Quit</string>
 </resources>
